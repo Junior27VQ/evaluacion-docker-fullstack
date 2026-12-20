@@ -1,0 +1,5 @@
+a) Diferencia entre una imagen Docker y un contenedor.
+Una imagen es la plantilla base e inmutable (código, dependencias y configuración); un contenedor es una instancia creada a partir de esa imagen, con su propio ciclo de vida y capa de escritura para ejecutarse (o quedar detenido).
+
+b) Por qué api-dev-eval y api-prod-eval usan la misma imagen (api-evaluacion:v2) con entornos distintos.
+Porque la API lee ENTORNO y PORT en tiempo de ejecución desde variables de entorno, y cada contenedor recibe valores diferentes mediante --env-file (.env.dev y .env.prod) sin tener que reconstruir la imagen.
